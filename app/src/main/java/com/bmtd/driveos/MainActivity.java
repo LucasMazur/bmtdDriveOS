@@ -68,7 +68,7 @@ public class MainActivity extends AppCompatActivity {
     private void cycleAccent() {
         accentIndex = (accentIndex + 1) % accents.length;
         int color = accents[accentIndex];
-        findViewById(R.id.brandAccent).setBackgroundColor(color);
+        findViewById(R.id.brandAccent).setBackgroundColor(color);\n        ((InstrumentClusterView) findViewById(R.id.instrumentCluster)).setAccentColor(color);
         findViewById(R.id.settingsButton).setBackgroundColor(color);
         Toast.makeText(this, "Cor de destaque alterada", Toast.LENGTH_SHORT).show();
     }
