@@ -20,6 +20,8 @@ public class MainActivity extends AppCompatActivity {
     private final android.os.Handler handler = new android.os.Handler();
     private TextView clockText, dateText;
     private WebView mapWebView, musicWebView;
+    private TextView obdStatus;
+    private ObdBleManager obdManager;
     private int accentIndex = 0;
     private final int[] accents = new int[] {0xFFC000F0, 0xFF00BCD4, 0xFFFF5722, 0xFF8BC34A};
 
@@ -38,6 +40,7 @@ public class MainActivity extends AppCompatActivity {
 
         clockText = findViewById(R.id.clockText);
         dateText = findViewById(R.id.dateText);
+        obdStatus = findViewById(R.id.obdStatus);
         mapWebView = findViewById(R.id.mapWebView);
         musicWebView = findViewById(R.id.musicWebView);
 
@@ -47,6 +50,18 @@ public class MainActivity extends AppCompatActivity {
         musicWebView.loadUrl("https://music.youtube.com");
 
         findViewById(R.id.settingsButton).setOnClickListener(v -> cycleAccent());
+        obdManager = new ObdBleManager(this, new ObdBleManager.Listener() {
+            @Override public void onStatus(String status) {
+                obdStatus.setText(status.length() > 18 ? status.substring(0, 18) : status);
+                obdStatus.setTextColor(status.contains("dados reais") ? 0xFF8BC34A : 0xFFFFB36B);
+                Toast.makeText(MainActivity.this, status, Toast.LENGTH_SHORT).show();
+            }
+            @Override public void onValues(float speedKmh, float rpm, float coolantC, float voltage) {
+                ((InstrumentClusterView) findViewById(R.id.instrumentCluster)).setObdValues(speedKmh, rpm, coolantC, voltage);
+            }
+        });
+        obdStatus.setOnClickListener(v -> obdManager.start());
+        obdManager.start();
     }
 
     private void configureWebView(WebView webView) {
