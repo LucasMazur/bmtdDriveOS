@@ -18,7 +18,7 @@ import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
     private final android.os.Handler handler = new android.os.Handler();
-    private TextView clockText, dateText, obdStatus, speedValue, rpmValue, tempValue;
+    private TextView clockText, dateText;
     private WebView mapWebView, musicWebView;
     private int accentIndex = 0;
     private final int[] accents = new int[] {0xFFC000F0, 0xFF00BCD4, 0xFFFF5722, 0xFF8BC34A};
@@ -70,13 +70,6 @@ public class MainActivity extends AppCompatActivity {
                 callback.invoke(origin, true, false);
             }
         });
-    }
-
-    private void updateObdDisconnected() {
-        obdStatus.setText("OBD-II  •  NÃO CONECTADO");
-        speedValue.setText("-- km/h");
-        rpmValue.setText("-- rpm");
-        tempValue.setText("-- °C");
     }
 
     private void cycleAccent() {
