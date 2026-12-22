@@ -1,8 +1,7 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.BMTDDRIVEOS" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <!-- Base theme compatible with Android 4.4 (API 19). -->
+    <style name="Base.Theme.BMTDDRIVEOS" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Theme colors can be customized as the dashboard UI is developed. -->
     </style>
 
     <style name="Theme.BMTDDRIVEOS" parent="Base.Theme.BMTDDRIVEOS" />

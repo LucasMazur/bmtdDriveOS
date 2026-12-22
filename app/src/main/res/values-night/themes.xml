@@ -1,7 +1,6 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.BMTDDRIVEOS" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+<resources>
+    <!-- Night theme compatible with Android 4.4 (API 19). -->
+    <style name="Base.Theme.BMTDDRIVEOS" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Night colors can be customized as the dashboard UI is developed. -->
     </style>
 </resources>
