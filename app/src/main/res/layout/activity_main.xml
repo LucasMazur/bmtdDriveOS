@@ -44,4 +44,9 @@
         </LinearLayout>
     </LinearLayout>
 
-    <com.bmtd.driveos.InstrumentClusterView\n        android:id="@+id/instrumentCluster"\n        android:layout_width="match_parent"\n        android:layout_height="122dp"\n        android:layout_marginTop="2dp" />\n</LinearLayout>\n
+    <com.bmtd.driveos.InstrumentClusterView
+        android:id="@+id/instrumentCluster"
+        android:layout_width="match_parent"
+        android:layout_height="122dp"
+        android:layout_marginTop="2dp" />
+</LinearLayout>
