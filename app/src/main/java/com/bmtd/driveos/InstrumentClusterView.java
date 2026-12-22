@@ -18,12 +18,19 @@ public class InstrumentClusterView extends View {
     private long startTime;
     private float density;
     private int accent = 0xFFC000F0;
+    private boolean obdDataAvailable = false;
+    private float obdSpeed, obdRpm, obdCoolant, obdVoltage;
 
     public InstrumentClusterView(Context c) { super(c); init(); }
     public InstrumentClusterView(Context c, AttributeSet a) { super(c, a); init(); }
     public InstrumentClusterView(Context c, AttributeSet a, int s) { super(c, a, s); init(); }
 
     public void setAccentColor(int color) { accent = color; invalidate(); }
+    public void setObdValues(float speed, float rpm, float coolant, float voltage) {
+        obdDataAvailable = true;
+        obdSpeed = speed; obdRpm = rpm; obdCoolant = coolant; obdVoltage = voltage;
+        invalidate();
+    }
 
     private void init() {
         density = getResources().getDisplayMetrics().density;
@@ -53,7 +60,7 @@ public class InstrumentClusterView extends View {
         float volt=13.8f + .15f*(float)Math.sin(t*.6);
 
         text(canvas,"INSTRUMENTOS DO VEÍCULO",dp(14),dp(17),9,0xFF8791A2,true,Paint.Align.LEFT);
-        text(canvas,"SIMULAÇÃO • OBD-II OFFLINE",w-dp(14),dp(17),9,0xFFFFB36B,true,Paint.Align.RIGHT);
+        text(canvas,obdDataAvailable ? "OBD-II • DADOS REAIS" : "SIMULAÇÃO • OBD-II OFFLINE",w-dp(14),dp(17),9,obdDataAvailable ? 0xFF8BC34A : 0xFFFFB36B,true,Paint.Align.RIGHT);
 
         float gaugeY=h*.59f;
         float leftX=w*.23f, rightX=w*.56f;
