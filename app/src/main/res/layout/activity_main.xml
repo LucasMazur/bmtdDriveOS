@@ -44,35 +44,4 @@
         </LinearLayout>
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="76dp"
-        android:background="#151923"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingLeft="12dp"
-        android:paddingRight="8dp">
-
-        <View android:id="@+id/obdAccent" android:layout_width="4dp" android:layout_height="48dp" android:background="#C000F0"/>
-        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginLeft="10dp" android:layout_weight="1" android:gravity="center_vertical" android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VEHICLE TELEMETRY" android:textColor="#8791A2" android:textSize="9sp" android:textStyle="bold"/>
-            <TextView android:id="@+id/obdStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OBD-II • NÃO CONECTADO" android:textColor="#FFB36B" android:textSize="11sp" android:textStyle="bold"/>
-        </LinearLayout>
-
-        <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:paddingLeft="10dp" android:paddingRight="10dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VELOCIDADE" android:textColor="#8791A2" android:textSize="9sp"/>
-            <TextView android:id="@+id/speedValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-- km/h" android:textColor="#FFFFFF" android:textSize="19sp" android:textStyle="bold"/>
-        </LinearLayout>
-        <View android:layout_width="1dp" android:layout_height="42dp" android:background="#303746"/>
-        <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:paddingLeft="10dp" android:paddingRight="10dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RPM" android:textColor="#8791A2" android:textSize="9sp"/>
-            <TextView android:id="@+id/rpmValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-- rpm" android:textColor="#FFFFFF" android:textSize="19sp" android:textStyle="bold"/>
-        </LinearLayout>
-        <View android:layout_width="1dp" android:layout_height="42dp" android:background="#303746"/>
-        <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:paddingLeft="10dp" android:paddingRight="10dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TEMP. MOTOR" android:textColor="#8791A2" android:textSize="9sp"/>
-            <TextView android:id="@+id/tempValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-- °C" android:textColor="#FFFFFF" android:textSize="19sp" android:textStyle="bold"/>
-        </LinearLayout>
-        <TextView android:id="@+id/obdDetailsButton" android:layout_width="70dp" android:layout_height="48dp" android:layout_marginLeft="8dp" android:background="#252D39" android:clickable="true" android:focusable="true" android:gravity="center" android:text="OBD\nDETALHES" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold"/>
-    </LinearLayout>
-</LinearLayout>
+    <com.bmtd.driveos.InstrumentClusterView\n        android:id="@+id/instrumentCluster"\n        android:layout_width="match_parent"\n        android:layout_height="122dp"\n        android:layout_marginTop="2dp" />\n</LinearLayout>\n
