@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css">
+<style>
+html,body,#map{height:100%;width:100%;margin:0;padding:0;background:#151923;font-family:Arial,sans-serif}
+#searchbar{position:absolute;z-index:1000;top:10px;left:10px;right:58px;display:flex;background:#171C26;border:1px solid #C000F0;border-radius:7px;box-shadow:0 2px 8px #0008}
+#destination{flex:1;min-width:0;padding:12px 9px;border:0;background:transparent;color:#fff;font-size:15px;outline:none}
+#search{width:48px;border:0;background:#C000F0;color:white;font-size:18px;font-weight:bold}
+#locate{position:absolute;z-index:1000;right:10px;top:10px;width:42px;height:42px;background:#171C26;color:#C000F0;border:1px solid #C000F0;border-radius:7px;font-size:21px}
+#results{position:absolute;z-index:1000;top:60px;left:10px;right:58px;background:#171C26;color:#fff;max-height:42%;overflow:auto;display:none;border-radius:6px}
+.result{padding:11px;border-bottom:1px solid #303746;font-size:13px}
+#status{position:absolute;z-index:1000;left:10px;bottom:10px;background:#171C26;color:#d8dce4;padding:6px 9px;border-radius:4px;font-size:11px}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="searchbar"><input id="destination" type="text" placeholder="Pesquisar destino ou endereço"><button id="search">⌕</button></div>
+<button id="locate">◎</button>
+<div id="results"></div><div id="status">Mapa carregando…</div>
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script>
+(function(){
+var map, userMarker, routeLine, destinationMarker, userLat=-23.5505, userLon=-46.6333;
+function status(t){document.getElementById('status').innerHTML=t;}
+if(typeof L==='undefined'){status('Falha ao carregar mapa. Verifique a internet.');return;}
+map=L.map('map').setView([userLat,userLon],12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+status('Mapa OSM • toque em pesquisar para traçar rota');
+function locate(){
+ if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){
+ userLat=pos.coords.latitude;userLon=pos.coords.longitude;
+ if(userMarker){map.removeLayer(userMarker);}
+ userMarker=L.circleMarker([userLat,userLon],{radius:8,color:'#C000F0',fillColor:'#C000F0',fillOpacity:1}).addTo(map).bindPopup('Sua localização');
+ map.setView([userLat,userLon],15);status('GPS localizado');
+ },function(){status('GPS indisponível • mostrando região de São Paulo');},{enableHighAccuracy:true,timeout:12000});}
+}
+document.getElementById('locate').onclick=locate;
+function searchDest(){
+ var q=document.getElementById('destination').value;
+ if(!q){status('Digite um destino para pesquisar');return;}
+ status('Pesquisando destino…');
+ var xhr=new XMLHttpRequest();
+ xhr.open('GET','https://nominatim.openstreetmap.org/search?format=json&limit=5&q='+encodeURIComponent(q),true);
+ xhr.onreadystatechange=function(){
+  if(xhr.readyState===4){
+   var box=document.getElementById('results');box.innerHTML='';
+   if(xhr.status===200){
+    try{var arr=JSON.parse(xhr.responseText);if(!arr.length){status('Destino não encontrado');return;}
+    box.style.display='block';
+    for(var i=0;i<arr.length;i++){(function(item){
+     var row=document.createElement('div');row.className='result';row.innerHTML=item.display_name;row.onclick=function(){box.style.display='none';routeTo(parseFloat(item.lat),parseFloat(item.lon),item.display_name);};box.appendChild(row);
+    })(arr[i]);}
+    status('Selecione um resultado para calcular a rota');
+    }catch(e){status('Resposta de pesquisa inválida');}
+   }else{status('Pesquisa indisponível ('+xhr.status+')');}
+  }
+ };
+ xhr.send(null);
+}
+document.getElementById('search').onclick=searchDest;
+document.getElementById('destination').onkeypress=function(e){if(e.keyCode===13)searchDest();};
+function routeTo(lat,lon,label){
+ status('Calculando rota…');
+ var xhr=new XMLHttpRequest();
+ xhr.open('GET','https://router.project-osrm.org/route/v1/driving/'+userLon+','+userLat+';'+lon+','+lat+'?overview=full&geometries=geojson',true);
+ xhr.onreadystatechange=function(){
+  if(xhr.readyState===4){
+   if(xhr.status===200){try{
+    var data=JSON.parse(xhr.responseText);
+    if(data.routes&&data.routes.length){
+     if(routeLine){map.removeLayer(routeLine);}
+     if(destinationMarker){map.removeLayer(destinationMarker);}
+     routeLine=L.geoJSON(data.routes[0].geometry,{style:{color:'#C000F0',weight:5,opacity:0.9}}).addTo(map);
+     destinationMarker=L.marker([lat,lon]).addTo(map).bindPopup(label);
+     map.fitBounds(routeLine.getBounds(),{padding:[25,25]});
+     var km=(data.routes[0].distance/1000).toFixed(1),mins=Math.round(data.routes[0].duration/60);
+     status('Rota: '+km+' km • '+mins+' min (estimativa)');
+    }else{status('Rota não encontrada');}
+   }catch(e){status('Erro ao calcular rota');}}else{status('Serviço de rotas indisponível');}
+  }
+ };
+ xhr.send(null);
+}
+locate();
+})();
+</script>
+</body>
+</html>
