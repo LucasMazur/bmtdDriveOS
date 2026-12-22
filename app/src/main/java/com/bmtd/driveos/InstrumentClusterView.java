@@ -23,7 +23,9 @@ public class InstrumentClusterView extends View {
     public InstrumentClusterView(Context c, AttributeSet a) { super(c, a); init(); }
     public InstrumentClusterView(Context c, AttributeSet a, int s) { super(c, a, s); init(); }
 
-    public void setAccentColor(int color) { accent = color; invalidate(); }\n\n    private void init() {
+    public void setAccentColor(int color) { accent = color; invalidate(); }
+
+    private void init() {
         density = getResources().getDisplayMetrics().density;
         startTime = System.currentTimeMillis();
         setLayerType(View.LAYER_TYPE_SOFTWARE, null);
