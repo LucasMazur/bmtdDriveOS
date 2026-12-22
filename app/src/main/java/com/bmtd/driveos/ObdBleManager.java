@@ -29,7 +29,8 @@ public class ObdBleManager {
     private static final UUID NUS_RX = UUID.fromString("6e400002-b5a3-f393-e0a9-e50e24dcca9e");
     private static final UUID NUS_TX = UUID.fromString("6e400003-b5a3-f393-e0a9-e50e24dcca9e");
     private static final UUID CCCD = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb");
-    private final Context context;\n    private final BluetoothAdapter adapter;
+    private final Context context;
+    private final BluetoothAdapter adapter;
     private final Listener listener;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private BluetoothGatt gatt;
@@ -192,7 +193,8 @@ public class ObdBleManager {
         if (ready) handler.post(new Runnable() { @Override public void run() { listener.onValues(speed, rpm, coolant, voltage); } });
     }
 
-    private void status(final String text) {\n        if (listener != null) handler.post(new Runnable() { @Override public void run() { listener.onStatus(text); } });\n    }
+    private void status(final String text) {
+        if (listener != null) handler.post(new Runnable() { @Override public void run() { listener.onStatus(text); } });\n    }
 
     public void stop() {
         handler.removeCallbacks(stopScanRunnable);
