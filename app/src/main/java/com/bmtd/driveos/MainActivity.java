@@ -18,7 +18,7 @@ import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
     private final android.os.Handler handler = new android.os.Handler();
-    private TextView clockText, dateText, obdStatus, speedValue, rpmValue, tempValue;
+    private TextView clockText, dateText;
     private WebView mapWebView, musicWebView;
     private int accentIndex = 0;
     private final int[] accents = new int[] {0xFFC000F0, 0xFF00BCD4, 0xFFFF5722, 0xFF8BC34A};
@@ -38,10 +38,6 @@ public class MainActivity extends AppCompatActivity {
 
         clockText = findViewById(R.id.clockText);
         dateText = findViewById(R.id.dateText);
-        obdStatus = findViewById(R.id.obdStatus);
-        speedValue = findViewById(R.id.speedValue);
-        rpmValue = findViewById(R.id.rpmValue);
-        tempValue = findViewById(R.id.tempValue);
         mapWebView = findViewById(R.id.mapWebView);
         musicWebView = findViewById(R.id.musicWebView);
 
@@ -50,10 +46,7 @@ public class MainActivity extends AppCompatActivity {
         mapWebView.loadUrl("file:///android_asset/map_dashboard.html");
         musicWebView.loadUrl("https://music.youtube.com");
 
-        findViewById(R.id.obdDetailsButton).setOnClickListener(v ->
-                Toast.makeText(this, "OBD-II: aguardando conexão do adaptador. Os valores serão reais após integrar o protocolo.", Toast.LENGTH_LONG).show());
         findViewById(R.id.settingsButton).setOnClickListener(v -> cycleAccent());
-        updateObdDisconnected();
     }
 
     private void configureWebView(WebView webView) {
@@ -72,18 +65,10 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private void updateObdDisconnected() {
-        obdStatus.setText("OBD-II  •  NÃO CONECTADO");
-        speedValue.setText("-- km/h");
-        rpmValue.setText("-- rpm");
-        tempValue.setText("-- °C");
-    }
-
     private void cycleAccent() {
         accentIndex = (accentIndex + 1) % accents.length;
         int color = accents[accentIndex];
-        findViewById(R.id.brandAccent).setBackgroundColor(color);
-        findViewById(R.id.obdAccent).setBackgroundColor(color);
+        findViewById(R.id.brandAccent).setBackgroundColor(color);\n        ((InstrumentClusterView) findViewById(R.id.instrumentCluster)).setAccentColor(color);
         findViewById(R.id.settingsButton).setBackgroundColor(color);
         Toast.makeText(this, "Cor de destaque alterada", Toast.LENGTH_SHORT).show();
     }
