@@ -166,7 +166,10 @@ public class ObdBleManager {
             }
             currentCommand = commands.poll();
             if (currentCommand == null) return;
-            rxCharacteristic.setWriteType(BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);
+            int properties = rxCharacteristic.getProperties();
+            rxCharacteristic.setWriteType((properties & BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE) != 0
+                    ? BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE
+                    : BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);
             rxCharacteristic.setValue((currentCommand + "\r").getBytes(Charset.forName("US-ASCII")));
             boolean sent = gatt.writeCharacteristic(rxCharacteristic);
             if (!sent) handler.postDelayed(this, 500);
