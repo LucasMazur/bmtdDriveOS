@@ -20,6 +20,7 @@
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BMTD DRIVE OS" android:textColor="#FFFFFF" android:textSize="17sp" android:textStyle="bold"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MAPA  •  MEDIA  •  VEÍCULO" android:textColor="#8791A2" android:textSize="9sp"/>
         </LinearLayout>
+        <TextView android:id="@+id/obdStatus" android:layout_width="112dp" android:layout_height="32dp" android:layout_marginRight="10dp" android:background="#303746" android:clickable="true" android:focusable="true" android:gravity="center" android:text="OBD • BUSCAR" android:textColor="#FFC000F0" android:textSize="10sp" android:textStyle="bold"/>
         <TextView android:id="@+id/dateText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="12dp" android:text="SEG, 21 DEZ" android:textColor="#AEB8C7" android:textSize="11sp"/>
         <TextView android:id="@+id/clockText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="22:00" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold"/>
         <TextView android:id="@+id/settingsButton" android:layout_width="42dp" android:layout_height="36dp" android:layout_marginLeft="12dp" android:background="#C000F0" android:clickable="true" android:focusable="true" android:gravity="center" android:text="⚙" android:textColor="#FFFFFF" android:textSize="20sp"/>
