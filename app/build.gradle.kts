@@ -10,8 +10,8 @@ android {
 
     defaultConfig {
         applicationId = "com.bmtd.driveos"
-        minSdk = 23
-        targetSdk = 37
+        minSdk = 19
+        targetSdk = 28
         versionCode = 1
         versionName = "1.0"
 
@@ -33,7 +33,6 @@ android {
 }
 
 dependencies {
-    implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
