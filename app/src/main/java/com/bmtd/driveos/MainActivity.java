@@ -2,6 +2,7 @@ package com.bmtd.driveos;
 
 import android.os.Bundle;
 import android.view.View;
+import android.webkit.GeolocationPermissions;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -16,15 +17,18 @@ import java.util.Date;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
-    private final android.os.Handler clockHandler = new android.os.Handler();
-    private TextView clockText, dateText;
-    private View homeScreen, navigationScreen, mediaScreen;
-    private WebView navigationWebView, mediaWebView;
+    private final android.os.Handler handler = new android.os.Handler();
+    private TextView clockText, dateText, obdStatus, speedValue, rpmValue, tempValue;
+    private WebView mapWebView, musicWebView;
+    private int accentIndex = 0;
+    private final int[] accents = new int[] {0xFFC000F0, 0xFF00BCD4, 0xFFFF5722, 0xFF8BC34A};
 
-    private final Runnable clockRunnable = new Runnable() {
+    private final Runnable refreshRunnable = new Runnable() {
         @Override public void run() {
-            updateClock();
-            clockHandler.postDelayed(this, 30000);
+            Date now = new Date();
+            clockText.setText(new SimpleDateFormat("HH:mm", Locale.getDefault()).format(now));
+            dateText.setText(new SimpleDateFormat("EEE, dd MMM", new Locale("pt", "BR")).format(now).toUpperCase(Locale.getDefault()));
+            handler.postDelayed(this, 30000);
         }
     };
 
@@ -32,25 +36,24 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        homeScreen = findViewById(R.id.homeScreen);
-        navigationScreen = findViewById(R.id.navigationScreen);
-        mediaScreen = findViewById(R.id.mediaScreen);
         clockText = findViewById(R.id.clockText);
         dateText = findViewById(R.id.dateText);
-        navigationWebView = findViewById(R.id.navigationWebView);
-        mediaWebView = findViewById(R.id.mediaWebView);
+        obdStatus = findViewById(R.id.obdStatus);
+        speedValue = findViewById(R.id.speedValue);
+        rpmValue = findViewById(R.id.rpmValue);
+        tempValue = findViewById(R.id.tempValue);
+        mapWebView = findViewById(R.id.mapWebView);
+        musicWebView = findViewById(R.id.musicWebView);
 
-        configureWebView(navigationWebView);
-        configureWebView(mediaWebView);
+        configureWebView(mapWebView);
+        configureWebView(musicWebView);
+        mapWebView.loadUrl("file:///android_asset/map_dashboard.html");
+        musicWebView.loadUrl("https://music.youtube.com");
 
-        findViewById(R.id.wazeTile).setOnClickListener(v -> showNavigation());
-        findViewById(R.id.musicTile).setOnClickListener(v -> showMedia("https://music.youtube.com"));
-        findViewById(R.id.youtubeTile).setOnClickListener(v -> showMedia("https://m.youtube.com"));
-        findViewById(R.id.mapsTile).setOnClickListener(v -> showNavigation());
-
-        findViewById(R.id.navigationBack).setOnClickListener(v -> showHome());
-        findViewById(R.id.mediaBack).setOnClickListener(v -> showHome());
-        updateClock();
+        findViewById(R.id.obdDetailsButton).setOnClickListener(v ->
+                Toast.makeText(this, "OBD-II: aguardando conexão do adaptador. Os valores serão reais após integrar o protocolo.", Toast.LENGTH_LONG).show());
+        findViewById(R.id.settingsButton).setOnClickListener(v -> cycleAccent());
+        updateObdDisconnected();
     }
 
     private void configureWebView(WebView webView) {
@@ -60,68 +63,55 @@ public class MainActivity extends AppCompatActivity {
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
+        settings.setGeolocationEnabled(true);
         webView.setWebViewClient(new WebViewClient());
-        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
+                callback.invoke(origin, true, false);
+            }
+        });
     }
 
-    private void updateClock() {
-        Date now = new Date();
-        clockText.setText(new SimpleDateFormat("HH:mm", Locale.getDefault()).format(now));
-        dateText.setText(new SimpleDateFormat("EEEE, dd 'de' MMMM", new Locale("pt", "BR")).format(now));
+    private void updateObdDisconnected() {
+        obdStatus.setText("OBD-II  •  NÃO CONECTADO");
+        speedValue.setText("-- km/h");
+        rpmValue.setText("-- rpm");
+        tempValue.setText("-- °C");
     }
 
-    private void showNavigation() {
-        homeScreen.setVisibility(View.GONE);
-        mediaScreen.setVisibility(View.GONE);
-        navigationScreen.setVisibility(View.VISIBLE);
-        if (navigationWebView.getUrl() == null) {
-            // Waze Live Map opens inside this app; full turn-by-turn embedding requires Waze's restricted SDK.
-            navigationWebView.loadUrl("https://www.waze.com/live-map");
-        }
-    }
-
-    private void showMedia(String url) {
-        homeScreen.setVisibility(View.GONE);
-        navigationScreen.setVisibility(View.GONE);
-        mediaScreen.setVisibility(View.VISIBLE);
-        if (mediaWebView.getUrl() == null || !url.equals(mediaWebView.getUrl())) {
-            mediaWebView.loadUrl(url);
-        }
-    }
-
-    private void showHome() {
-        navigationScreen.setVisibility(View.GONE);
-        mediaScreen.setVisibility(View.GONE);
-        homeScreen.setVisibility(View.VISIBLE);
-    }
-
-    @Override public void onBackPressed() {
-        if (navigationScreen.getVisibility() == View.VISIBLE) {
-            if (navigationWebView.canGoBack()) navigationWebView.goBack();
-            else showHome();
-        } else if (mediaScreen.getVisibility() == View.VISIBLE) {
-            if (mediaWebView.canGoBack()) mediaWebView.goBack();
-            else showHome();
-        } else {
-            super.onBackPressed();
-        }
+    private void cycleAccent() {
+        accentIndex = (accentIndex + 1) % accents.length;
+        int color = accents[accentIndex];
+        findViewById(R.id.brandAccent).setBackgroundColor(color);
+        findViewById(R.id.obdAccent).setBackgroundColor(color);
+        findViewById(R.id.settingsButton).setBackgroundColor(color);
+        Toast.makeText(this, "Cor de destaque alterada", Toast.LENGTH_SHORT).show();
     }
 
     @Override protected void onResume() {
         super.onResume();
-        clockHandler.removeCallbacks(clockRunnable);
-        clockHandler.post(clockRunnable);
+        handler.removeCallbacks(refreshRunnable);
+        handler.post(refreshRunnable);
+        if (mapWebView != null) mapWebView.onResume();
+        if (musicWebView != null) musicWebView.onResume();
     }
 
     @Override protected void onPause() {
-        clockHandler.removeCallbacks(clockRunnable);
+        handler.removeCallbacks(refreshRunnable);
+        if (mapWebView != null) mapWebView.onPause();
+        if (musicWebView != null) musicWebView.onPause();
         super.onPause();
     }
 
+    @Override public void onBackPressed() {
+        // The main dashboard is the app's home surface. Avoid exiting accidentally.
+        Toast.makeText(this, "BMTD DRIVE OS: painel principal", Toast.LENGTH_SHORT).show();
+    }
+
     @Override protected void onDestroy() {
-        if (navigationWebView != null) navigationWebView.destroy();
-        if (mediaWebView != null) mediaWebView.destroy();
-        clockHandler.removeCallbacks(clockRunnable);
+        handler.removeCallbacks(refreshRunnable);
+        if (mapWebView != null) mapWebView.destroy();
+        if (musicWebView != null) musicWebView.destroy();
         super.onDestroy();
     }
 }
