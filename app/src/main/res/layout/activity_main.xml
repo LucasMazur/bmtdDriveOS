@@ -1,183 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#101319"
-    android:padding="18dp"
-    tools:context=".MainActivity">
+    android:background="#101319">
 
     <LinearLayout
-        android:id="@+id/header"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <View
-            android:layout_width="5dp"
-            android:layout_height="32dp"
-            android:background="@drawable/dashboard_accent" />
+        android:id="@+id/homeScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="BMTD"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="DRIVE OS  •  CENTRAL MULTIMÍDIA"
-                android:textColor="#8D98A8"
-                android:textSize="10sp"
-                android:letterSpacing="0.08" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <View android:layout_width="5dp" android:layout_height="34dp" android:background="#C000F0"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BMTD" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DRIVE OS  •  CENTRAL MULTIMÍDIA" android:textColor="#8D98A8" android:textSize="10sp"/>
+            </LinearLayout>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● SISTEMA ATIVO" android:textColor="#9BE7B0" android:textSize="11sp" android:textStyle="bold"/>
         </LinearLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="●  SISTEMA ATIVO"
-            android:textColor="#9BE7B0"
-            android:textSize="11sp"
-            android:textStyle="bold" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="14dp"
+            android:layout_weight="1"
+            android:background="@drawable/dashboard_panel"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:id="@+id/clockText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="72sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/dateText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="data" android:textAllCaps="true" android:textColor="#AEB8C7" android:textSize="16sp"/>
+            <View android:layout_width="60dp" android:layout_height="3dp" android:layout_marginTop="18dp" android:background="#C000F0"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="108dp" android:orientation="horizontal" android:weightSum="4">
+            <TextView android:id="@+id/wazeTile" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="@drawable/dashboard_tile" android:clickable="true" android:focusable="true" android:gravity="center" android:text="➤\nNAVEGAÇÃO" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/musicTile" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginHorizontal="6dp" android:layout_weight="1" android:background="@drawable/dashboard_tile" android:clickable="true" android:focusable="true" android:gravity="center" android:text="♫\nMÚSICA" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/youtubeTile" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginHorizontal="6dp" android:layout_weight="1" android:background="@drawable/dashboard_tile" android:clickable="true" android:focusable="true" android:gravity="center" android:text="▶\nVÍDEOS" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/mapsTile" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="6dp" android:layout_weight="1" android:background="@drawable/dashboard_tile" android:clickable="true" android:focusable="true" android:gravity="center" android:text="⌖\nMAPA" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:text="BMTD DRIVE OS  •  INTERFACE EXPERIMENTAL" android:textColor="#667181" android:textSize="10sp"/>
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/clockPanel"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="14dp"
-        android:layout_marginBottom="14dp"
-        android:background="@drawable/dashboard_panel"
-        android:gravity="center"
+        android:id="@+id/navigationScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:orientation="vertical"
-        app:layout_constraintTop_toBottomOf="@id/header"
-        app:layout_constraintBottom_toTopOf="@id/shortcutRow"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <TextView
-            android:id="@+id/clockText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="--:--"
-            android:textColor="#FFFFFF"
-            android:textSize="76sp"
-            android:textStyle="bold"
-            android:fontFamily="sans" />
-
-        <TextView
-            android:id="@+id/dateText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="data"
-            android:textAllCaps="true"
-            android:textColor="#AEB8C7"
-            android:textSize="16sp" />
-
-        <View
-            android:layout_width="56dp"
-            android:layout_height="3dp"
-            android:layout_marginTop="18dp"
-            android:background="@drawable/dashboard_accent" />
+        android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:background="#1B2029" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+            <TextView android:id="@+id/navigationBack" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:text="‹  INÍCIO" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="NAVEGAÇÃO • MAPA WEB" android:textColor="#C000F0" android:textSize="14sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <WebView android:id="@+id/navigationWebView" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/shortcutRow"
-        android:layout_width="0dp"
-        android:layout_height="112dp"
-        android:orientation="horizontal"
-        android:weightSum="4"
-        app:layout_constraintBottom_toTopOf="@id/footer"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <TextView
-            android:id="@+id/wazeTile"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="7dp"
-            android:layout_weight="1"
-            android:background="@drawable/dashboard_tile"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="➤\nWAZE"
-            android:textColor="#FFFFFF"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/musicTile"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginHorizontal="7dp"
-            android:layout_weight="1"
-            android:background="@drawable/dashboard_tile"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="♫\nMÚSICA"
-            android:textColor="#FFFFFF"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/youtubeTile"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginHorizontal="7dp"
-            android:layout_weight="1"
-            android:background="@drawable/dashboard_tile"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="▶\nYOUTUBE"
-            android:textColor="#FFFFFF"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/mapsTile"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginStart="7dp"
-            android:layout_weight="1"
-            android:background="@drawable/dashboard_tile"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="⌖\nMAPAS"
-            android:textColor="#FFFFFF"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+        android:id="@+id/mediaScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:background="#1B2029" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+            <TextView android:id="@+id/mediaBack" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:text="‹  INÍCIO" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="MÍDIA • PLAYER WEB" android:textColor="#C000F0" android:textSize="14sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <WebView android:id="@+id/mediaWebView" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/footer"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:gravity="center"
-        android:text="BMTD DRIVE OS  •  INTERFACE EXPERIMENTAL"
-        android:textColor="#667181"
-        android:textSize="10sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>
