@@ -44,7 +44,8 @@ public class ObdBleManager {
     private float speed = 0, rpm = 0, coolant = 0, voltage = 0;
 
     public ObdBleManager(Context context, Listener listener) {
-        this.context = context.getApplicationContext();\n        this.adapter = BluetoothAdapter.getDefaultAdapter();
+        this.context = context.getApplicationContext();
+        this.adapter = BluetoothAdapter.getDefaultAdapter();
         this.listener = listener;
     }
 
@@ -197,7 +198,8 @@ public class ObdBleManager {
     }
 
     private void status(final String text) {
-        if (listener != null) handler.post(new Runnable() { @Override public void run() { listener.onStatus(text); } });\n    }
+        if (listener != null) handler.post(new Runnable() { @Override public void run() { listener.onStatus(text); } });
+    }
 
     public void stop() {
         handler.removeCallbacks(stopScanRunnable);
