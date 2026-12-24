@@ -1,7 +1,9 @@
 package com.bmtd.driveos;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
-import android.view.View;
 import android.webkit.GeolocationPermissions;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -17,6 +19,7 @@ import java.util.Date;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
+    private static final int REQUEST_LOCATION_FOR_BLE = 101;
     private final android.os.Handler handler = new android.os.Handler();
     private TextView clockText, dateText;
     private WebView mapWebView, musicWebView;
@@ -60,8 +63,31 @@ public class MainActivity extends AppCompatActivity {
                 ((InstrumentClusterView) findViewById(R.id.instrumentCluster)).setObdValues(speedKmh, rpm, coolantC, voltage);
             }
         });
-        obdStatus.setOnClickListener(v -> obdManager.start());
+        obdStatus.setOnClickListener(v -> startObdWithRequiredPermission());
+        startObdWithRequiredPermission();
+    }
+
+    private void startObdWithRequiredPermission() {
+        // Android 6–9 require runtime location permission for BLE scanning.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
+                && checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[] {Manifest.permission.ACCESS_FINE_LOCATION}, REQUEST_LOCATION_FOR_BLE);
+            obdStatus.setText("Permissão localização");
+            return;
+        }
         obdManager.start();
+    }
+
+    @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_LOCATION_FOR_BLE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                obdManager.start();
+            } else {
+                obdStatus.setText("BLE requer localização");
+                Toast.makeText(this, "Autorize localização para procurar o adaptador OBD BLE.", Toast.LENGTH_LONG).show();
+            }
+        }
     }
 
     private void configureWebView(WebView webView) {
@@ -111,6 +137,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override protected void onDestroy() {
         handler.removeCallbacks(refreshRunnable);
+        if (obdManager != null) obdManager.stop();
         if (mapWebView != null) mapWebView.destroy();
         if (musicWebView != null) musicWebView.destroy();
         super.onDestroy();
